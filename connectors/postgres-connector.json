@@ -1,0 +1,18 @@
+{
+  "name": "healthcare-postgres-connector",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "database.hostname": "host.docker.internal",
+    "database.port": "5432",
+    "database.user": "debezium_user",
+    "database.password": "${DATABASE_PASSWORD}",
+    "database.dbname": "healthcare",
+    "topic.prefix": "healthcare",
+    "plugin.name": "pgoutput",
+    "publication.name": "debezium_publication",
+    "publication.autocreate.mode": "disabled",
+    "slot.name": "healthcare_debezium_slot",
+    "table.include.list": "public.patients",
+    "snapshot.mode": "initial"
+  }
+}
