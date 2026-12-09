@@ -114,6 +114,20 @@ services:
     networks:
       - cdc-network
 
+#-------------------------
+#Trino - Query Engine
+#-------------------------
+  trino:
+    image: trinodb/trino:latest
+    container_name: healthcare-trino
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./trino/catalog:/etc/trino/catalog
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
 
 # -------------------------
 # PERSISTENT VOLUMES
